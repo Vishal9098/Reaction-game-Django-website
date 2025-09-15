@@ -89,57 +89,6 @@ python manage.py test
 This runs model tests, score calculation checks, and view tests to verify
 the start/finish flow and leaderboard rendering.
 
-## Deployment Guide
-
-The application can be deployed on any platform that supports Python
-and Django. Below is a brief outline for two common scenarios.
-
-### Gunicorn + Nginx
-
-1. Install Gunicorn:
-
-   ```bash
-   pip install gunicorn
-   ```
-
-2. Run migrations and collect static files:
-
-   ```bash
-   python manage.py migrate
-   python manage.py collectstatic --no-input
-   ```
-
-3. Start Gunicorn:
-
-   ```bash
-   gunicorn mini_game_project.wsgi:application --bind 0.0.0.0:8000 --workers 3
-   ```
-
-4. Configure Nginx as a reverse proxy to forward requests to Gunicorn and
-   serve static files from the `staticfiles` directory. Refer to the
-   official Django deployment checklist and adjust the secure settings in
-   `settings.py`.
-
-### One‑Click PaaS (e.g. Render, Railway)
-
-1. Create a new web service and connect it to your repository.
-2. Set environment variables (`DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,
-   `DJANGO_ALLOWED_HOSTS`) in the dashboard.
-3. Specify the build command:
-
-   ```bash
-   pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --no-input
-   ```
-
-4. Specify the start command:
-
-   ```bash
-   gunicorn mini_game_project.wsgi:application --bind 0.0.0.0:$PORT
-   ```
-
-The platform will automatically handle HTTPS, scaling and static file serving.
-
-## Project Structure
 
 ```
 mini_game_project/
